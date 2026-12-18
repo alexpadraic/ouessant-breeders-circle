@@ -1,0 +1,1831 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ouessant Breeders' Circle</title>
+<meta name="description" content="A members' site for an Ouessant sheep breed society: flock board, breeder directory, registry with pedigrees, events and a care guide.">
+<meta property="og:title" content="Ouessant Breeders' Circle">
+<meta property="og:description" content="Flock board, breeder directory and registry for keepers of Ouessant sheep, the little sheep from the end of the earth.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://alexpadraic.github.io/ouessant-breeders-circle/">
+<meta property="og:image" content="https://alexpadraic.github.io/ouessant-breeders-circle/social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23efe9dc'/%3E%3Cg fill='%232e2620'%3E%3Cellipse cx='36' cy='32' rx='18' ry='13'/%3E%3Ccircle cx='17' cy='29' r='7'/%3E%3Crect x='25' y='40' width='4' height='12' rx='2'/%3E%3Crect x='43' y='40' width='4' height='12' rx='2'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=Lora:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+:root { color-scheme: light; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<style>
+/* Layout: a farm-gate notice on undyed fleece; one calm column, stitched cards, the little ram as the only ornament */
+:root {
+  --oat: #efe9dc;
+  --card: #f8f4ea;
+  --peat: #2e2620;
+  --muted: #6b5f54;
+  --stitch: #b9ab96;
+  --moss: #5b6b3a;
+  --display: "IM Fell English", "Iowan Old Style", Georgia, serif;
+  --caps: "IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --body: "Lora", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --oat: #1c1916; --card: #24201c; --peat: #ece4d6; --muted: #b0a493; --stitch: #5a5045; --moss: #a9b97f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --oat: #1c1916; --card: #24201c; --peat: #ece4d6; --muted: #b0a493; --stitch: #5a5045; --moss: #a9b97f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--oat); color: var(--peat);
+  font: 400 1.06rem/1.7 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 60rem; margin: 0 auto; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--moss); outline-offset: 3px; }
+h1, h2, h3, h4 { font-family: var(--display); font-weight: 400; line-height: 1.15; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(1.9rem, 4.5vw, 2.5rem); }
+h3 { font-size: 1.4rem; }
+h4 { font-size: 1.15rem; }
+p { margin: 0; max-width: 60ch; }
+ul, ol { margin: 0; padding-left: 1.3rem; }
+.caps { font-family: var(--caps); font-size: 1.05rem; letter-spacing: .06em; color: var(--moss); }
+.center { text-align: center; justify-items: center; }
+.center > p { margin-inline: auto; }
+
+/* Header */
+.site-head { display: grid; justify-items: center; gap: .5rem; padding-block: 2rem 1rem; text-align: center; }
+.mark { font-family: var(--display); font-size: clamp(1.6rem, 5vw, 2rem); line-height: 1.15; text-decoration: none; }
+.est { font-family: var(--caps); font-size: .95rem; letter-spacing: .1em; color: var(--muted); }
+nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .1rem 1.25rem; width: 100%; margin-top: .4rem; padding-block: .5rem; border-block: 1px dashed var(--stitch); font-family: var(--caps); font-size: 1.08rem; letter-spacing: .04em; }
+nav a { padding-block: .3rem; color: var(--muted); text-decoration: none; }
+nav a:hover { color: var(--peat); }
+nav a[aria-current="page"] { color: var(--peat); text-decoration: underline dashed var(--moss); text-underline-offset: .35em; }
+#nav-desk { color: var(--moss); }
+.banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1rem; margin-top: 1rem; padding: .75rem 1rem; background: var(--card); border: 1px dashed var(--moss); border-radius: 6px; text-align: center; }
+
+/* Sections */
+section { display: grid; gap: 1.3rem; padding-block: 2.5rem; }
+.hero { justify-items: center; gap: 1.2rem; padding-block: 2rem 2.5rem; text-align: center; }
+.hero h1 { font-size: clamp(2.4rem, 7vw, 3.8rem); }
+.hero h1 em { color: var(--moss); }
+.hero p { margin-inline: auto; color: var(--muted); font-size: 1.1rem; }
+.hero svg { width: 100%; max-width: 20rem; height: auto; }
+.flourish { display: flex; align-items: center; gap: 1rem; color: var(--stitch); }
+.flourish::before, .flourish::after { content: ""; flex: 1; border-top: 1px dashed var(--stitch); }
+.flourish span { font-family: var(--display); font-size: 1.3rem; }
+.prose { display: grid; gap: 1rem; }
+.prose.reading { max-width: 38rem; text-align: left; }
+.note { color: var(--muted); font-style: italic; text-align: center; }
+.column { display: grid; gap: 1rem; width: 100%; max-width: 40rem; text-align: left; }
+.list { display: grid; gap: 1rem; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; width: 100%; }
+.field { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; align-items: center; }
+.field > * { min-width: 0; }
+.stitched .field-note { font-family: var(--display); font-style: italic; font-size: clamp(1.35rem, 3vw, 1.65rem); line-height: 1.35; }
+
+/* Buttons */
+.actions, .form-actions, .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.actions { justify-content: center; }
+.card-actions { gap: .4rem 1.2rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: .4rem 1.4rem; border: 1px solid var(--peat); border-radius: 999px; background: none; color: var(--peat); font-family: var(--caps); font-size: 1.08rem; letter-spacing: .05em; text-decoration: none; cursor: pointer; }
+.btn.solid { background: var(--peat); color: var(--oat); }
+.btn:hover { border-color: var(--moss); }
+.btn.solid:hover { background: var(--moss); border-color: var(--moss); }
+.btn:disabled { opacity: .55; cursor: default; }
+.link { justify-self: start; min-height: 2.25rem; padding: 0; border: 0; background: none; color: var(--muted); font: italic .97rem var(--body); text-align: left; text-decoration: underline; cursor: pointer; }
+.link:hover { color: var(--peat); }
+.link[data-armed] { color: var(--peat); font-weight: 500; }
+
+/* Cards */
+.stitched { display: grid; gap: .5rem; align-content: start; min-width: 0; padding: 1.5rem; background: var(--card); border: 1px dashed var(--stitch); border-radius: 6px; outline: 6px solid var(--card); }
+.stitched p { color: var(--muted); font-size: .97rem; }
+.stitched .body { color: var(--peat); white-space: pre-line; overflow-wrap: anywhere; }
+.stitched .meta { color: var(--muted); font-size: .9rem; font-style: italic; }
+.with-photo { grid-template-columns: 8.5rem minmax(0, 1fr); gap: 1.1rem; }
+.with-photo > div { display: grid; gap: .45rem; align-content: start; min-width: 0; }
+.photo { display: block; width: 100%; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; background: var(--oat); }
+.top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .3rem .75rem; }
+.pill { padding: .05rem .7rem; border-radius: 999px; background: var(--moss); color: var(--oat); font-family: var(--caps); font-size: .95rem; letter-spacing: .05em; }
+.pill.quiet { border: 1px dashed var(--stitch); background: none; color: var(--muted); }
+/* The display faces use old-style figures (a 1 reads as I, 0 as o), so numbers set in the body face. */
+.fig { font-family: var(--body); font-variant-numeric: lining-nums tabular-nums; letter-spacing: .01em; }
+.pill.fig { font-size: .88rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.chip { padding: 0 .6rem; border: 1px dashed var(--stitch); border-radius: 999px; color: var(--muted); font-family: var(--caps); font-size: .92rem; }
+.contact { overflow-wrap: anywhere; }
+.contact b { color: var(--peat); font-weight: 500; user-select: all; }
+.email { color: var(--peat); font-family: var(--display); font-size: 1.3rem; font-weight: 400; user-select: all; overflow-wrap: anywhere; }
+a.door { grid-template-rows: auto 1fr auto; color: inherit; text-decoration: none; }
+a.door:hover { border-color: var(--moss); }
+.door-count { color: var(--moss); font-size: .95rem; font-style: italic; }
+.tag { width: 100%; max-width: 36rem; text-align: left; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: .55rem 1.5rem; margin: 0; }
+dt { color: var(--muted); font-family: var(--caps); letter-spacing: .03em; }
+dd { margin: 0; }
+.steps { display: grid; gap: .55rem; color: var(--peat); }
+.guide { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; width: 100%; text-align: left; }
+.guide ul { display: grid; gap: .45rem; color: var(--peat); font-size: .97rem; }
+
+/* Forms */
+form { display: grid; gap: 1rem; width: 100%; text-align: left; }
+form.stitched { gap: 1rem; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+label, legend { color: var(--muted); font-family: var(--caps); font-size: 1.02rem; letter-spacing: .03em; }
+label { display: grid; gap: .3rem; }
+input, textarea, select { width: 100%; min-height: 2.75rem; padding: .6rem .75rem; border: 1px dashed var(--stitch); border-radius: 4px; background: var(--oat); color: var(--peat); font: 400 1rem var(--body); }
+textarea { min-height: 6.5rem; resize: vertical; }
+input[type="checkbox"], input[type="radio"] { width: 1.2rem; height: 1.2rem; min-height: 0; margin: 0; padding: 0; accent-color: var(--moss); }
+input[type="file"] { padding: .5rem; background: var(--card); }
+fieldset { display: grid; gap: .3rem; min-width: 0; margin: 0; padding: 0; border: 0; }
+legend { padding: 0; }
+.checks { display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
+.checks label { display: flex; align-items: center; gap: .5rem; min-height: 2.5rem; color: var(--peat); font: 400 1rem var(--body); letter-spacing: 0; }
+.hint { color: var(--muted); font: italic .9rem/1.5 var(--body); letter-spacing: 0; }
+.stitched .status, .sub .status { color: var(--moss); font-style: italic; }
+.preview { width: 8.5rem; max-width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.sub { display: grid; gap: .75rem; padding: .9rem 1rem; border: 1px dashed var(--stitch); border-radius: 6px; }
+
+/* Registry */
+.reg-list { display: grid; gap: .5rem; }
+.reg-row { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr) auto; align-items: baseline; gap: .1rem 1rem; width: 100%; padding: .7rem 1rem; border: 1px dashed var(--stitch); border-radius: 6px; background: var(--card); color: var(--peat); font: inherit; text-align: left; cursor: pointer; }
+.reg-row:hover { border-color: var(--moss); }
+.reg-no { color: var(--moss); font-size: .95rem; }
+.reg-name { font-family: var(--display); font-size: 1.25rem; overflow-wrap: anywhere; }
+.reg-pct { color: var(--muted); font-size: .92rem; font-style: italic; }
+.reg-facts { grid-column: 2 / -1; color: var(--muted); font-size: .92rem; }
+.pedigree { display: grid; gap: .6rem; }
+.ped-line { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.ped-grands { display: grid; gap: .6rem; }
+.ped-box { display: grid; align-content: center; gap: .1rem; width: 100%; padding: .45rem .7rem; border: 1px dashed var(--stitch); border-radius: 6px; background: var(--oat); color: var(--peat); font: inherit; font-size: .95rem; text-align: left; overflow-wrap: anywhere; }
+button.ped-box { cursor: pointer; }
+button.ped-box:hover { border-color: var(--moss); }
+.ped-box small { color: var(--muted); font-family: var(--caps); font-size: .85rem; letter-spacing: .04em; }
+dialog { width: min(36rem, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; border: 1px dashed var(--stitch); border-radius: 8px; outline: 6px solid var(--card); background: var(--card); color: var(--peat); }
+dialog::backdrop { background: rgba(28, 24, 20, .5); }
+.dialog-body { display: grid; gap: .5rem; padding: 1rem 1.5rem 1.5rem; }
+.dialog-close { display: flex; justify-content: flex-end; }
+.dialog-body .photo { aspect-ratio: 4 / 3; max-height: 16rem; }
+
+/* Events */
+.event { grid-template-columns: 4.8rem minmax(0, 1fr); gap: 1rem; }
+.event > div:last-child { display: grid; gap: .4rem; min-width: 0; }
+.when { display: grid; align-self: start; justify-items: center; padding: .45rem .3rem; border: 1px dashed var(--stitch); border-radius: 6px; background: var(--oat); color: var(--muted); font-family: var(--caps); line-height: 1.2; }
+.when b { color: var(--peat); font-size: 1.45rem; font-weight: 500; }
+.when .fig { font-size: .82rem; }
+.when b.fig { font-size: 1.45rem; }
+
+/* Keeper's desk */
+.count { margin-left: .5rem; padding: 0 .55rem; border-radius: 999px; background: var(--moss); color: var(--oat); font-size: .85rem; vertical-align: .25em; }
+#site-about { min-height: 9rem; }
+#join-note { min-height: 11.5rem; }
+details > summary { font-family: var(--display); font-size: 1.4rem; cursor: pointer; }
+details[open] > summary { margin-bottom: .5rem; }
+.toast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); z-index: 20; width: max-content; max-width: calc(100% - 32px); padding: .7rem 1.2rem; border-radius: 999px; background: var(--peat); color: var(--oat); box-shadow: 0 6px 20px rgba(0, 0, 0, .18); font-size: .98rem; text-align: center; transform: translateX(-50%); }
+
+footer { display: grid; justify-items: center; gap: .35rem; margin-top: 1rem; padding-block: 2rem 3rem; border-top: 1px dashed var(--stitch); color: var(--muted); font-size: .92rem; text-align: center; }
+.mock { font-family: var(--caps); font-size: .88rem; letter-spacing: .08em; }
+
+@media (max-width: 720px) {
+  .three, .field, .row, .guide { grid-template-columns: 1fr; }
+  section { padding-block: 2rem; }
+}
+@media (max-width: 560px) {
+  nav { gap: 0 .8rem; font-size: .98rem; }
+  .with-photo { grid-template-columns: 1fr; }
+  .with-photo .photo { aspect-ratio: 4 / 3; }
+  dl { grid-template-columns: 1fr; gap: 0; }
+  dd { margin-bottom: .55rem; }
+  .stitched { padding: 1.2rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="site-head">
+    <a class="mark" href="#home" data-site="name">Ouessant Breeders' Circle</a>
+    <span class="est"><span data-site="area">Northern California</span> · Est. 2026</span>
+    <nav aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#breed">The Breed</a>
+      <a href="#board">Flock Board</a>
+      <a href="#breeders">Breeders</a>
+      <a href="#registry">Registry</a>
+      <a href="#events">Events</a>
+      <a href="#guide">Care Guide</a>
+      <a href="#join">Join</a>
+      <a href="#desk" id="nav-desk" hidden>Keeper's Desk</a>
+    </nav>
+  </header>
+
+  <div class="banner" id="keeper-banner" hidden>
+    <span id="keeper-banner-text"></span>
+    <a class="btn solid" href="#desk">Open the Keeper's Desk</a>
+  </div>
+
+  <main>
+    <!-- Home -->
+    <div data-view="home">
+      <section class="hero">
+        <svg viewBox="0 0 320 210" role="img" aria-label="Drawing of a small black Ouessant ram with curled horns">
+          <path d="M30 186c40-6 80-4 130-6s90 2 130 6" fill="none" stroke="var(--stitch)" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <path d="M272 186c-2-14 2-24 8-30M280 186c2-12 8-20 14-22M264 186c-6-10-6-18-4-24" fill="none" stroke="var(--moss)" stroke-width="2" stroke-linecap="round"/>
+          <g fill="var(--peat)">
+            <rect x="98" y="132" width="10" height="52" rx="4"/>
+            <rect x="120" y="136" width="10" height="48" rx="4"/>
+            <rect x="196" y="136" width="10" height="48" rx="4"/>
+            <rect x="218" y="132" width="10" height="52" rx="4"/>
+            <path d="M84 104c-8-26 18-46 40-40 10-20 42-24 56-8 16-12 46-8 54 12 24 0 36 22 28 40 9 18-5 38-26 36-11 14-38 16-50 5-15 11-41 10-54-2-25 5-44-14-48-43z"/>
+            <path d="M68 92c-20-4-30 9-28 25 2 14 14 23 27 21 9-2 16-9 18-18z"/>
+          </g>
+          <circle cx="55" cy="108" r="2.2" fill="var(--oat)"/>
+          <path d="M72 82c-6-18 14-31 27-20 11 9 2 25-9 22-7-3-7-11-1-13" fill="none" stroke="var(--stitch)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <span class="caps">A little sheep from the end of the earth</span>
+        <h1>Small in stature, <em>big of heart.</em></h1>
+        <p id="about-text">We are a circle of shepherds keeping the Ouessant, a heritage breed from an island off Brittany, no bigger than a golden retriever. We keep a flock book, share breeding stock and help new keepers get started.</p>
+        <div class="actions">
+          <a class="btn solid" href="#board">Visit the Flock Board</a>
+          <a class="btn" href="#join">Join Us</a>
+        </div>
+      </section>
+
+      <div class="flourish" aria-hidden="true"><span>❦</span></div>
+
+      <section class="center">
+        <span class="caps">The Society</span>
+        <h2>What you'll find here</h2>
+        <div class="three">
+          <a class="stitched door" href="#board"><h3>Flock Board</h3><p>Stock for sale, rams on loan, breeding groups and wanted notices.</p><span class="door-count fig" id="count-board"></span></a>
+          <a class="stitched door" href="#breeders"><h3>Breeders</h3><p>Member farms, what they keep and how to reach them.</p><span class="door-count fig" id="count-breeders"></span></a>
+          <a class="stitched door" href="#registry"><h3>Registry</h3><p>The flock book, with pedigrees and Ouessant percentages.</p><span class="door-count fig" id="count-registry"></span></a>
+        </div>
+      </section>
+
+      <section class="center" id="home-next" hidden>
+        <span class="caps">Coming Up</span>
+        <div class="column" id="home-next-list"></div>
+        <a class="btn" href="#events">All Events &amp; News</a>
+      </section>
+
+      <div class="flourish" aria-hidden="true"><span>❦</span></div>
+
+      <section class="field">
+        <div class="prose">
+          <span class="caps">From the Field</span>
+          <h2>Ouessants at work</h2>
+        </div>
+        <div class="stitched">
+          <p class="field-note body">Member flocks graze vineyards, orchards and ranch land, trimming dry grass and clearing brush before fire season.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- The breed -->
+    <div data-view="breed" hidden>
+      <section class="center">
+        <span class="caps">The Breed</span>
+        <h2>From a windswept isle off Brittany</h2>
+        <div class="prose reading">
+          <p>The Ouessant (say <em>weh-SAHN</em>) comes from Île d'Ouessant, a rocky island off the tip of Brittany in the part of France called Finistère, the end of the earth. Salt wind and thin pasture made them small, hardy and self-reliant. They are among the smallest sheep in the world.</p>
+          <p>The breed grew rare in the twentieth century and was kept going by devoted breeders in France. Today it has a breed society in the UK and keepers across Europe.</p>
+          <p>In North America the breed is still new. Many flocks here began by upbreeding: crossing ewes of another breed with imported Ouessant genetics, generation after generation, until the lambs are nearly all Ouessant. That's why our registry records each sheep's percentage.</p>
+        </div>
+      </section>
+
+      <div class="flourish" aria-hidden="true"><span>❦</span></div>
+
+      <section class="center">
+        <span class="caps">The Standard</span>
+        <h2>An Ouessant at a glance</h2>
+        <div class="stitched tag">
+          <dl>
+            <dt>Height</dt><dd>Rams up to 49 cm (19 in) at the shoulder, ewes up to 46 cm (18 in)</dd>
+            <dt>Colors</dt><dd>Solid black, brown (moorit) or white. Black is the traditional color.</dd>
+            <dt>Horns</dt><dd>Rams carry strong, outward-curling horns. Ewes are polled, though some show small horn buds.</dd>
+            <dt>Fleece</dt><dd>Dense and long with a soft undercoat, about 1.5 lb (750 g) a year</dd>
+            <dt>Lambs</dt><dd>Usually singles. Ewes are attentive mothers.</dd>
+            <dt>Temperament</dt><dd>Friendly and easily tamed</dd>
+            <dt>Homeland</dt><dd>Île d'Ouessant, Finistère, Brittany</dd>
+          </dl>
+        </div>
+        <p class="note">Heights follow the maximums published by the UK's Ouessant Sheep Society. Our own standard is still being written.</p>
+      </section>
+
+      <div class="flourish" aria-hidden="true"><span>❦</span></div>
+
+      <section class="center">
+        <span class="caps">At Work</span>
+        <h2>What a small sheep is good for</h2>
+        <div class="three">
+          <div class="stitched"><h3>Tending the land</h3><p>Small and light-footed, they graze vineyards, orchards and hillsides gently.</p></div>
+          <div class="stitched"><h3>Fire-wise grazing</h3><p>A small flock turns dry grass and brush into fertilizer before fire season comes.</p></div>
+          <div class="stitched"><h3>Fleece for spinners</h3><p>Dense and naturally black or brown. Handspinners love it straight off the sheep, no dye needed.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Flock board -->
+    <div data-view="board" hidden>
+      <section class="center">
+        <span class="caps">Stock &amp; Breeding</span>
+        <h2>The flock board</h2>
+        <p>Rare breeds stay healthy when keepers share. Members post stock for sale, rams on loan, breeding groups and wanted notices, so good bloodlines can travel between flocks.</p>
+        <div class="actions"><button class="btn solid" type="button" id="post-open" hidden>Post a Listing</button></div>
+        <div class="column">
+          <p class="note" data-member-note hidden></p>
+          <form id="post-form" class="stitched" hidden>
+            <h3>Post a listing</h3>
+            <div class="row">
+              <label for="post-kind">Kind of listing
+                <select id="post-kind">
+                  <option value="sale">For sale</option>
+                  <option value="group">Breeding group</option>
+                  <option value="ram">Ram on loan</option>
+                  <option value="wanted">Wanted</option>
+                </select>
+              </label>
+              <label for="post-location">Where<input id="post-location" maxlength="60" required placeholder="e.g. Mendocino County, CA"></label>
+            </div>
+            <label for="post-title">Headline<input id="post-title" maxlength="80" required placeholder="e.g. Two black ewe lambs, registered"></label>
+            <label for="post-details">Details<textarea id="post-details" maxlength="600" placeholder="Ages, colors, bloodlines, price"></textarea></label>
+            <div class="row">
+              <label for="post-farm">Farm or your name<input id="post-farm" maxlength="60" required></label>
+              <label for="post-contact">How to reach you<input id="post-contact" maxlength="100" required placeholder="Email or phone"></label>
+            </div>
+            <label for="post-photo" class="photo-field">A photo (optional)<input id="post-photo" type="file" accept="image/*"></label>
+            <img class="preview" id="post-photo-preview" alt="" hidden>
+            <p class="hint">Everyone who can see the board will see your contact details.</p>
+            <div class="form-actions">
+              <button class="btn solid" type="submit">Post Listing</button>
+              <button class="btn" type="button" data-close="post">Cancel</button>
+            </div>
+            <p class="status" role="status"></p>
+          </form>
+          <div class="list" id="listings">
+            <div class="stitched"><h3>Listings appear here</h3><p>Stock for sale, rams on loan, breeding groups and wanted notices from member flocks.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Breeders -->
+    <div data-view="breeders" hidden>
+      <section class="center">
+        <span class="caps">Breeders</span>
+        <h2>Member farms</h2>
+        <p>Farms keeping Ouessants. Reach out to buy stock, borrow a ram, buy fleece or hire a grazing flock.</p>
+        <div class="actions"><button class="btn solid" type="button" id="farm-open" hidden>Add Your Farm</button></div>
+        <div class="column">
+          <p class="note" data-member-note hidden></p>
+          <form id="farm-form" class="stitched" hidden>
+            <h3>Your farm</h3>
+            <div class="row">
+              <label for="farm-name">Farm name<input id="farm-name" maxlength="80" required placeholder="e.g. Willow Creek Farm"></label>
+              <label for="farm-person">Your name<input id="farm-person" maxlength="60" required></label>
+            </div>
+            <label for="farm-location">Where<input id="farm-location" maxlength="60" required placeholder="e.g. Mendocino County, CA"></label>
+            <fieldset>
+              <legend>Colors you keep</legend>
+              <div class="checks">
+                <label for="farm-color-black"><input type="checkbox" id="farm-color-black" name="farm-color" value="Black">Black</label>
+                <label for="farm-color-brown"><input type="checkbox" id="farm-color-brown" name="farm-color" value="Brown">Brown</label>
+                <label for="farm-color-white"><input type="checkbox" id="farm-color-white" name="farm-color" value="White">White</label>
+                <label for="farm-color-grey"><input type="checkbox" id="farm-color-grey" name="farm-color" value="Grey">Grey</label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>What you offer</legend>
+              <div class="checks">
+                <label for="farm-offer-stock"><input type="checkbox" id="farm-offer-stock" name="farm-offer" value="stock">Breeding stock</label>
+                <label for="farm-offer-rams"><input type="checkbox" id="farm-offer-rams" name="farm-offer" value="rams">Rams on loan</label>
+                <label for="farm-offer-fleece"><input type="checkbox" id="farm-offer-fleece" name="farm-offer" value="fleece">Fleece &amp; wool</label>
+                <label for="farm-offer-grazing"><input type="checkbox" id="farm-offer-grazing" name="farm-offer" value="grazing">Grazing services</label>
+              </div>
+            </fieldset>
+            <label for="farm-about">About your farm<textarea id="farm-about" maxlength="800" placeholder="How you got started, your flock, what you're breeding for"></textarea></label>
+            <label for="farm-contact">How to reach you<input id="farm-contact" maxlength="100" required placeholder="Email or phone"></label>
+            <label for="farm-photo" class="photo-field">A photo of your flock (optional)<input id="farm-photo" type="file" accept="image/*"></label>
+            <img class="preview" id="farm-photo-preview" alt="" hidden>
+            <p class="hint">Everyone who can see the Breeders page will see these details.</p>
+            <div class="form-actions">
+              <button class="btn solid" type="submit">Save Your Farm</button>
+              <button class="btn" type="button" data-close="farm">Cancel</button>
+              <button class="link" type="button" id="farm-remove" hidden>Take my farm off the list</button>
+            </div>
+            <p class="status" role="status"></p>
+          </form>
+          <div class="list" id="farms">
+            <div class="stitched"><h3>Member farms appear here</h3><p>Each member farm lists where it is, the colors it keeps and what it offers.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Registry -->
+    <div data-view="registry" hidden>
+      <section class="center">
+        <span class="caps">The Flock Book</span>
+        <h2>Registry</h2>
+        <p>Every registered Ouessant, with its parents and how much Ouessant it carries. Purebred sheep are 100%. Upbred sheep show their percentage.</p>
+        <div class="actions"><button class="btn solid" type="button" id="sheep-open" hidden>Register a Sheep</button></div>
+        <div class="column">
+          <p class="note" data-member-note hidden></p>
+          <form id="sheep-form" class="stitched" hidden>
+            <h3>Register a sheep</h3>
+            <div class="row">
+              <label for="sh-name">Name<input id="sh-name" maxlength="60" required placeholder="e.g. Bramble"></label>
+              <label for="sh-color">Color
+                <select id="sh-color">
+                  <option value="Black">Black</option>
+                  <option value="Brown">Brown (moorit)</option>
+                  <option value="White">White</option>
+                  <option value="Grey">Grey</option>
+                  <option value="Other">Other</option>
+                </select>
+              </label>
+            </div>
+            <div class="row">
+              <fieldset>
+                <legend>Ram or ewe</legend>
+                <div class="checks">
+                  <label for="sh-sex-ram"><input type="radio" id="sh-sex-ram" name="sh-sex" value="ram" required>Ram</label>
+                  <label for="sh-sex-ewe"><input type="radio" id="sh-sex-ewe" name="sh-sex" value="ewe">Ewe</label>
+                </div>
+              </fieldset>
+              <label for="sh-born">Born (if known)<input id="sh-born" type="date"></label>
+            </div>
+            <div class="sub">
+              <label for="sh-sire">Sire (father)<select id="sh-sire" required></select></label>
+              <div class="row" id="sh-sire-other" hidden>
+                <label for="sh-sire-name">His name<input id="sh-sire-name" maxlength="60"></label>
+                <label for="sh-sire-pct">How much Ouessant
+                  <select id="sh-sire-pct">
+                    <option value="">Not sure</option>
+                    <option value="100">100% (purebred)</option>
+                    <option value="96.875">96.875%</option>
+                    <option value="93.75">93.75%</option>
+                    <option value="87.5">87.5%</option>
+                    <option value="75">75%</option>
+                    <option value="50">50%</option>
+                    <option value="0">0% (another breed)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <div class="sub">
+              <label for="sh-dam">Dam (mother)<select id="sh-dam" required></select></label>
+              <div class="row" id="sh-dam-other" hidden>
+                <label for="sh-dam-name">Her name<input id="sh-dam-name" maxlength="60"></label>
+                <label for="sh-dam-pct">How much Ouessant
+                  <select id="sh-dam-pct">
+                    <option value="">Not sure</option>
+                    <option value="100">100% (purebred)</option>
+                    <option value="96.875">96.875%</option>
+                    <option value="93.75">93.75%</option>
+                    <option value="87.5">87.5%</option>
+                    <option value="75">75%</option>
+                    <option value="50">50%</option>
+                    <option value="0">0% (another breed)</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+            <p class="body" id="sh-pct-line" hidden></p>
+            <label for="sh-pct" id="sh-pct-manual">How much Ouessant is this sheep?
+              <select id="sh-pct">
+                <option value="">Choose…</option>
+                <option value="100">100% (purebred)</option>
+                <option value="96.875">96.875%</option>
+                <option value="93.75">93.75%</option>
+                <option value="87.5">87.5%</option>
+                <option value="75">75%</option>
+                <option value="50">50%</option>
+              </select>
+            </label>
+            <label for="sh-photo" class="photo-field">A photo (optional)<input id="sh-photo" type="file" accept="image/*"></label>
+            <img class="preview" id="sh-photo-preview" alt="" hidden>
+            <p class="hint">The keeper checks each sheep and gives it a registration number. Parents must already be registered to be picked from the list.</p>
+            <div class="form-actions">
+              <button class="btn solid" type="submit">Send to the Keeper</button>
+              <button class="btn" type="button" data-close="sheep">Cancel</button>
+            </div>
+            <p class="status" role="status"></p>
+          </form>
+          <div class="stitched" id="my-sheep" hidden>
+            <h3>Your sheep</h3>
+            <div class="list" id="my-sheep-list"></div>
+          </div>
+          <label for="reg-search">Find a sheep<input id="reg-search" type="search" placeholder="Name, number or farm"></label>
+          <div class="reg-list" id="reg-list">
+            <div class="stitched"><h3>Registered sheep appear here</h3><p>Each one with its number, parents and Ouessant percentage.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Events -->
+    <div data-view="events" hidden>
+      <section class="center">
+        <span class="caps">Events &amp; News</span>
+        <h2>What's happening</h2>
+        <p>Shearing days, shows, meetings and news from the society.</p>
+        <div class="column" id="events-list">
+          <div class="stitched"><h3>Events and news appear here</h3><p>The keeper posts shearing days, meetings and news.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Care guide -->
+    <div data-view="guide" hidden>
+      <section class="center">
+        <span class="caps">Care Guide</span>
+        <h2>Keeping Ouessants</h2>
+        <p>Ouessants are hardy, friendly and easy to keep. Here's what to know before and after they come home.</p>
+        <div class="guide">
+          <div class="stitched"><h3>Before they come home</h3><ul>
+            <li>Sheep are flock animals. Keep at least two, and three is better.</li>
+            <li>Use woven wire or sheep netting set tight to the ground. Lambs and small adults slip through gaps meant for bigger sheep.</li>
+            <li>They're hardy in wind and rain but need a dry shed or windbreak. Lambs need shelter from cold rain.</li>
+            <li>Horned rams can tangle in electric netting. Check on them often, or keep rams behind other fencing.</li>
+          </ul></div>
+          <div class="stitched"><h3>Feeding</h3><ul>
+            <li>Grass in season, good hay in winter and clean water every day.</li>
+            <li>They're thrifty eaters. Most do well on grass and hay alone, so ask your vet before adding grain.</li>
+            <li>Offer a loose mineral made for sheep. Sheep are sensitive to copper, so skip goat, cattle and horse minerals.</li>
+          </ul></div>
+          <div class="stitched"><h3>Health</h3><ul>
+            <li>Find a vet who sees sheep before you need one.</li>
+            <li>Check hooves every couple of months and trim when needed.</li>
+            <li>For worms, ask your vet about fecal egg counts instead of deworming on a schedule.</li>
+            <li>Most US flocks are vaccinated yearly with CD&amp;T. Your vet can set the timing.</li>
+          </ul></div>
+          <div class="stitched"><h3>Lambing</h3><ul>
+            <li>Ewes usually have one lamb. Twins happen but are uncommon.</li>
+            <li>They're attentive mothers and usually lamb without help.</li>
+            <li>Lambs are tiny. Give them a dry pen and keep a close eye on them in cold, wet weather.</li>
+          </ul></div>
+          <div class="stitched"><h3>Shearing and fleece</h3><ul>
+            <li>Shear once a year, usually in spring before the heat.</li>
+            <li>A fleece weighs about 1.5 lb (750 g). It's dense and long with a soft undercoat, and it varies from sheep to sheep.</li>
+            <li>Handspinners love the natural black and brown. Skirt off the dirty edges before you sell or spin it.</li>
+          </ul></div>
+          <div class="stitched"><h3>Grazing work</h3><ul>
+            <li>Small and light, they graze vineyards, orchards and rough ground without tearing it up.</li>
+            <li>They nibble bark and branches a bit like goats, so protect young trees.</li>
+            <li>Move them often. Short stays on fresh ground are better for the land and help keep worms down.</li>
+          </ul></div>
+        </div>
+        <p class="note">General advice to get you started. Your vet knows your flock best.</p>
+      </section>
+    </div>
+
+    <!-- Join -->
+    <div data-view="join" hidden>
+      <section class="center">
+        <span class="caps">Join Us</span>
+        <h2>Come keep company with us</h2>
+        <p>Whether you keep Ouessants already or are only dreaming of a flock, we'd love to hear from you.</p>
+        <div class="column">
+          <div class="stitched" id="member-welcome" hidden>
+            <h3>You're a member</h3>
+            <p>Add your farm to the Breeders page, register your sheep and post stock on the Flock Board.</p>
+            <div class="form-actions">
+              <a class="btn solid" href="#breeders">Add Your Farm</a>
+              <a class="btn" href="#registry">Register a Sheep</a>
+            </div>
+          </div>
+          <div class="stitched">
+            <h3>How to join</h3>
+            <ol class="steps">
+              <li>Write to the society. There's a note below to start you off.</li>
+              <li>The keeper invites you to the members' pages. You'll sign in with a free Claude account.</li>
+              <li>Add your farm, register your sheep and post on the Flock Board.</li>
+            </ol>
+          </div>
+          <div class="stitched">
+            <h3>Write to us</h3>
+            <div id="join-email"><p class="meta">The society's email address appears here.</p></div>
+            <label for="join-note">Your note<textarea id="join-note" rows="7"></textarea></label>
+            <div class="form-actions">
+              <button class="btn solid" type="button" id="copy-note">Copy the Note</button>
+              <a class="btn" id="mail-link" href="#join" hidden>Open My Email</a>
+            </div>
+            <p class="hint">Copy the note, paste it into an email and send it to the address above.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Keeper's desk -->
+    <div data-view="desk" hidden>
+      <section class="center">
+        <span class="caps">For the Keeper</span>
+        <h2>Keeper's Desk</h2>
+        <p id="desk-who">Everything the society's keeper looks after, in one place.</p>
+        <div class="column">
+          <details class="stitched" id="desk-help" open>
+            <summary>How to keep the site</summary>
+            <ol class="steps">
+              <li><b>Approve sheep.</b> When a member registers a sheep it waits below. Check it looks right, press <b>Approve</b>, then press it again to confirm. The sheep gets the next registration number.</li>
+              <li><b>Post news and events.</b> Fill in the form below and press <b>Post</b>.</li>
+              <li><b>Hide anything that shouldn't be up.</b> Every listing and farm has a <b>Hide</b> button that only you can see. Hidden things are listed near the bottom, where you can bring them back.</li>
+              <li><b>Keep the society's details current.</b> Change the name, email or welcome note below.</li>
+              <li><b>New members</b> are invited to this page as Editors with the Share button at the top of the page. If you don't see that option, ask the page's owner.</li>
+            </ol>
+          </details>
+          <div class="stitched" id="desk-todo" hidden>
+            <h3>To do</h3>
+            <ul class="steps" id="desk-todo-list"></ul>
+          </div>
+          <div class="stitched">
+            <h3>Sheep waiting for approval<span class="count fig" id="pending-count" hidden></span></h3>
+            <div class="list" id="pending-list"></div>
+          </div>
+          <div class="stitched">
+            <h3>Post news or an event</h3>
+            <form id="event-form">
+              <label for="ev-title">What's happening<input id="ev-title" maxlength="90" required placeholder="e.g. Spring shearing day"></label>
+              <div class="row">
+                <label for="ev-date">Date (leave empty for news)<input id="ev-date" type="date"></label>
+                <label for="ev-place">Where<input id="ev-place" maxlength="80" placeholder="e.g. the Grange hall"></label>
+              </div>
+              <label for="ev-details">Details<textarea id="ev-details" maxlength="1200"></textarea></label>
+              <div class="form-actions"><button class="btn solid" type="submit">Post</button></div>
+              <p class="status" role="status"></p>
+            </form>
+            <h4>Already posted</h4>
+            <div class="list" id="ev-posted"></div>
+          </div>
+          <form class="stitched" id="site-form">
+            <h3>Society details</h3>
+            <label for="site-name">Society name<input id="site-name" maxlength="80" required></label>
+            <label for="site-area">Where you're based<input id="site-area" maxlength="60" placeholder="e.g. Northern California"></label>
+            <label for="site-email">Society email<input id="site-email" type="email" maxlength="120" placeholder="e.g. hello@yourfarm.com"></label>
+            <label for="site-about">Welcome note on the home page<textarea id="site-about" maxlength="600"></textarea></label>
+            <div class="form-actions"><button class="btn solid" type="submit">Save Details</button></div>
+            <p class="status" role="status"></p>
+          </form>
+          <div class="stitched">
+            <h3>Hidden from the site</h3>
+            <div class="list" id="hidden-list"></div>
+          </div>
+          <div class="stitched" id="backup" hidden>
+            <h3>Keep a copy</h3>
+            <p>Save the society's records as spreadsheets that open in Excel or Google Sheets. Doing this every few months keeps a safe copy.</p>
+            <div class="form-actions">
+              <button class="btn solid" type="button" id="dl-registry">Download the Registry</button>
+              <button class="btn" type="button" id="dl-farms">Download Member Farms</button>
+            </div>
+          </div>
+          <div class="stitched" id="handoff" hidden>
+            <h3>Hand the keys to someone else</h3>
+            <p class="body" id="handoff-current"></p>
+            <label for="handoff-pick">New keeper<select id="handoff-pick"></select></label>
+            <p class="hint">Only people who have added their farm appear here. The new keeper sees this desk the next time they open the page, with everything posted so far. You can take the keys back here any time.</p>
+            <div class="form-actions"><button class="btn solid" type="button" id="handoff-go">Hand Over the Keys</button></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span><span data-site="name">Ouessant Breeders' Circle</span> · <span data-site="area">Northern California</span></span>
+    <span class="mock" id="draft-note">Working name · the keeper can change it</span>
+  </footer>
+</div>
+
+<dialog id="sheep-dialog" aria-labelledby="sd-title">
+  <div class="dialog-body">
+    <form method="dialog" class="dialog-close"><button class="link" value="close">Close</button></form>
+    <div id="sd-body" class="prose"></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="demo.js"></script>
+<script>
+// The site keeps its shared data in the artifact's database:
+//   listings/<member>          a member's flock-board listings
+//   farms/<member>             a member's farm profile
+//   sheep/<member>             sheep a member has sent in for registration
+//   settings/keeper            who the keeper is (only the page owner changes it)
+//   keeper/<keeper>            the keeper's desk: society details, events, hidden items
+//   keeper/<keeper>/registry/  registered sheep, written only by the keeper
+const DEFAULT_SITE = {
+  name: "Ouessant Breeders' Circle",
+  area: 'Northern California',
+  about: 'We are a circle of shepherds keeping the Ouessant, a heritage breed from an island off Brittany, no bigger than a golden retriever. We keep a flock book, share breeding stock and help new keepers get started.',
+};
+const KINDS = { sale: 'For sale', group: 'Breeding group', ram: 'Ram on loan', wanted: 'Wanted' };
+const OFFERS = { stock: 'Breeding stock', rams: 'Rams on loan', fleece: 'Fleece & wool', grazing: 'Grazing services' };
+const COLORS = ['Black', 'Brown', 'White', 'Grey', 'Other'];
+const VIEWS = ['home', 'breed', 'board', 'breeders', 'registry', 'events', 'guide', 'join', 'desk'];
+const SIGN_IN = 'Open this page signed in to Claude to see what members have posted.';
+const ID_RE = /^[A-Za-z0-9_-]{1,40}$/;
+
+const S = {
+  db: null, dbChecked: false, assets: null, downloads: null, uid: null, isOwner: false, member: false,
+  keeper: null, desk: null, deskKey: undefined,
+  listings: [], farms: [], sheep: [], regDocs: new Map(), reg: new Map(),
+  loaded: new Set(), view: 'home', noteEdited: false,
+};
+// The society's details from this viewer's last visit, so the name doesn't flicker while the page loads.
+let cachedSite = null;
+try { cachedSite = JSON.parse(localStorage.getItem('ouessant-site') || 'null'); } catch {}
+
+// ---------- small helpers ----------
+const $ = (id) => document.getElementById(id);
+const str = (v, max = 2000) => (typeof v === 'string' ? v.slice(0, max) : '');
+const arr = (v) => (Array.isArray(v) ? v : []);
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null);
+const pad = (n) => String(n).padStart(4, '0');
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const okAsset = (id) => typeof id === 'string' && /^[A-Za-z0-9_-]{1,100}$/.test(id);
+const val = (id) => $(id).value.trim();
+
+function el(tag, cls, text) {
+  const n = document.createElement(tag);
+  if (cls) n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+function fmtPct(p) { return p === 100 ? 'Purebred' : `${Number(p.toFixed(3))}% Ouessant`; }
+function fmtDay(iso, opts = { month: 'short', day: 'numeric', year: 'numeric' }) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+  return m ? new Date(+m[1], m[2] - 1, +m[3]).toLocaleDateString(undefined, opts) : '';
+}
+function fmtTime(t) { return t > 0 ? new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }) : ''; }
+function today() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+function photo(id, alt) {
+  if (!okAsset(id)) return null;
+  const img = el('img', 'photo');
+  // Inside Claude photos live at /_blob/<id>; the public demo (demo.js) keeps its own.
+  img.src = window.__photoUrl?.(id) ?? '/_blob/' + id;
+  img.alt = alt;
+  img.loading = 'lazy';
+  img.addEventListener('error', () => { img.parentElement?.classList.remove('with-photo'); img.remove(); });
+  return img;
+}
+// A card with an optional photo beside its text; returns [card, body to fill].
+function card(tag, photoId, alt) {
+  const c = el(tag, 'stitched');
+  const img = photo(photoId, alt);
+  if (!img) return [c, c];
+  const body = el('div');
+  c.classList.add('with-photo');
+  c.append(img, body);
+  return [c, body];
+}
+function emptyCard(title, text) {
+  const c = el('div', 'stitched');
+  c.append(el('h3', null, title), el('p', null, text));
+  return c;
+}
+function contactLine(text) {
+  const p = el('p', 'contact', 'Contact: ');
+  p.append(el('b', null, text));
+  return p;
+}
+
+let toastTimer;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 5000);
+}
+function problem(e) {
+  switch (e?.code) {
+    case 'invalid_argument': return "Your account can look but can't make changes here. Ask the keeper to invite you as an Editor.";
+    case 'quota_exceeded': case 'quota_or_state': return "The site's storage is full. Ask the keeper to clear out old listings or photos.";
+    case 'too_large': return 'That photo is too big. Try a smaller one.';
+    case 'unsupported_type': case 'photo': return "That photo can't be used. Try a JPEG or PNG.";
+    case 'rate_limited': case 'resource_exhausted': return 'Too many changes at once. Wait a minute, then try again.';
+    default: return "Couldn't save just now. Check your connection and try again.";
+  }
+}
+function lostAccess(e) {
+  if (e?.code !== 'invalid_argument') return;
+  S.member = false;
+  renderAll();
+}
+// A quiet button that asks once more before it acts.
+function confirmBtn(label, armedLabel, action, cls = 'link') {
+  const b = el('button', cls, label);
+  b.type = 'button';
+  b.addEventListener('click', async () => {
+    if (!b.dataset.armed) {
+      b.dataset.armed = '1';
+      b.textContent = armedLabel;
+      return;
+    }
+    b.disabled = true;
+    try {
+      await action();
+    } catch (e) {
+      toast(problem(e));
+      lostAccess(e);
+      b.disabled = false;
+      delete b.dataset.armed;
+      b.textContent = label;
+    }
+  });
+  return b;
+}
+async function copyText(text, fallbackEl) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast('Copied. Now paste it into an email.');
+  } catch {
+    if (fallbackEl.select) {
+      fallbackEl.focus();
+      fallbackEl.select();
+    } else {
+      const range = document.createRange();
+      range.selectNodeContents(fallbackEl);
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+    }
+    toast("The text is selected. Use your device's Copy to copy it.");
+  }
+}
+
+// ---------- data access ----------
+async function setDoc(path, body) {
+  const ref = S.db.doc(path);
+  try {
+    await ref.set(body);
+  } catch (e) {
+    if (e?.code !== 'unavailable') throw e;
+    await new Promise((r) => setTimeout(r, 500 + Math.random() * 1000));
+    await ref.set(body);
+  }
+}
+const queues = {};
+// One write at a time per document; the body is built from the latest data when its turn comes.
+function save(path, makeBody) {
+  const run = () => setDoc(path, makeBody());
+  const p = (queues[path] || Promise.resolve()).then(run, run);
+  queues[path] = p.catch(() => {});
+  return p;
+}
+const docData = (docs, id) => docs.find((d) => d.id === id)?.data() || null;
+const myListings = () => arr(docData(S.listings, S.uid)?.items);
+const mySheep = () => arr(docData(S.sheep, S.uid)?.items);
+const farmOf = (uid) => docData(S.farms, uid);
+const farmName = (uid) => str(farmOf(uid)?.name, 80);
+
+const keeperUid = () => str(S.keeper?.uid, 200) || null;
+const pastKeepers = () => arr(S.keeper?.past).filter((u) => typeof u === 'string' && u);
+const deskUid = () => keeperUid() || (S.isOwner ? S.uid : null);
+const amKeeper = () => !!S.uid && (S.uid === keeperUid() || S.isOwner);
+function site() {
+  const s = (S.loaded.has('desk') ? S.desk?.site : cachedSite) || {};
+  return {
+    name: str(s.name, 80) || DEFAULT_SITE.name,
+    area: str(s.area, 60) || DEFAULT_SITE.area,
+    email: str(s.email, 120),
+    about: str(s.about, 600) || DEFAULT_SITE.about,
+    named: !!str(s.name, 80),
+  };
+}
+const hiddenKeys = () => new Set(arr(S.desk?.hidden).filter((k) => typeof k === 'string'));
+const declinedKeys = () => new Set(arr(S.desk?.declined).filter((k) => typeof k === 'string'));
+const events = () => arr(S.desk?.events).filter((e) => e && typeof e.id === 'string' && str(e.title));
+function deskBody() {
+  const d = S.desk || {};
+  return {
+    site: d.site && typeof d.site === 'object' ? { ...d.site } : {},
+    events: arr(d.events).slice(),
+    hidden: arr(d.hidden).slice(),
+    declined: arr(d.declined).slice(),
+  };
+}
+async function ensureKeeper() {
+  if (!keeperUid()) await save('settings/keeper', () => ({ uid: S.uid, past: [] }));
+  return deskUid();
+}
+async function deskSave(mutate) {
+  const k = await ensureKeeper();
+  return save('keeper/' + k, () => {
+    const d = deskBody();
+    mutate(d);
+    return d;
+  });
+}
+
+function rebuildRegistry() {
+  const merged = new Map();
+  // Oldest keeper first, so a later keeper's correction wins.
+  for (const k of [...pastKeepers().reverse(), keeperUid()]) {
+    for (const d of S.regDocs.get(k) || []) {
+      const r = d.data();
+      if (r && typeof r.key === 'string' && num(r.no) && str(r.name) && num(r.pct) != null) merged.set(r.key, r);
+    }
+  }
+  S.reg = merged;
+}
+const registered = () => [...S.reg.values()].sort((a, b) => a.no - b.no);
+const nextNo = () => Math.max(0, ...[...S.reg.values()].map((r) => r.no)) + 1;
+
+function allListings() {
+  const hid = hiddenKeys();
+  const out = [];
+  for (const d of S.listings) {
+    for (const it of arr(d.data()?.items)) {
+      if (!it || typeof it.id !== 'string' || !str(it.title)) continue;
+      const key = `listing:${d.id}:${it.id}`;
+      out.push({ ...it, owner: d.id, key, hidden: hid.has(key) });
+    }
+  }
+  return out.sort((a, b) => (num(b.posted) || 0) - (num(a.posted) || 0));
+}
+function allFarms() {
+  const hid = hiddenKeys();
+  return S.farms
+    .map((d) => ({ ...d.data(), uid: d.id, key: 'farm:' + d.id }))
+    .filter((f) => str(f.name))
+    .map((f) => ({ ...f, hidden: hid.has(f.key) }))
+    .sort((a, b) => str(a.name).localeCompare(str(b.name)));
+}
+function pending() {
+  const dec = declinedKeys();
+  const out = [];
+  for (const d of S.sheep) {
+    for (const it of arr(d.data()?.items)) {
+      if (!it || !ID_RE.test(it.id || '') || !str(it.name) || num(it.pct) == null) continue;
+      const key = `${d.id}~${it.id}`;
+      if (!S.reg.has(key) && !dec.has(key)) out.push({ ...it, owner: d.id, key });
+    }
+  }
+  return out.sort((a, b) => (num(a.submitted) || 0) - (num(b.submitted) || 0));
+}
+function parentInfo(p) {
+  if (!p || typeof p !== 'object') return { label: 'Not recorded', pct: null };
+  const rec = typeof p.key === 'string' ? S.reg.get(p.key) : null;
+  if (rec) return { label: `${rec.name} (No. ${pad(rec.no)})`, pct: rec.pct, rec };
+  return { label: str(p.name, 60) || 'Not recorded', pct: num(p.pct) };
+}
+function parentText(p) {
+  const info = parentInfo(p);
+  if (info.rec) return info.label;
+  const name = info.label === 'Not recorded' ? 'No name given' : info.label;
+  return [name, 'not registered', info.pct == null ? '' : info.pct === 100 ? 'purebred' : fmtPct(info.pct)].filter(Boolean).join(' · ');
+}
+const pctLong = (p) => (p === 100 ? 'Purebred (100%)' : `${Number(p.toFixed(3))}% (upbred)`);
+
+// ---------- photos ----------
+async function shrink(file) {
+  let bmp;
+  try {
+    bmp = await createImageBitmap(file);
+  } catch {
+    if (['image/jpeg', 'image/png', 'image/webp', 'image/gif'].includes(file.type)) return file;
+    throw { code: 'photo' };
+  }
+  const scale = Math.min(1, 1400 / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas');
+  c.width = Math.max(1, Math.round(bmp.width * scale));
+  c.height = Math.max(1, Math.round(bmp.height * scale));
+  c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  bmp.close?.();
+  const blob = await new Promise((res) => c.toBlob(res, 'image/jpeg', 0.85));
+  if (!blob) throw { code: 'photo' };
+  return blob;
+}
+async function uploadFrom(input) {
+  const file = input.files?.[0];
+  if (!file || !S.assets) return null;
+  const blob = await shrink(file);
+  const up = async () => (await S.assets.upload(blob, { type: blob.type })).id;
+  try {
+    return await up();
+  } catch (e) {
+    if (e?.code !== 'store_unavailable') throw e;
+    await new Promise((r) => setTimeout(r, 800));
+    return up();
+  }
+}
+const dropPhoto = (id) => { if (okAsset(id)) S.assets?.delete(id).catch(() => {}); };
+function wirePreview(name) {
+  const input = $(name + '-photo');
+  const img = $(name + '-photo-preview');
+  input.addEventListener('change', () => {
+    if (img.src) URL.revokeObjectURL(img.src);
+    const f = input.files?.[0];
+    img.hidden = !f;
+    if (f) img.src = URL.createObjectURL(f);
+    else img.removeAttribute('src');
+  });
+}
+
+// ---------- views ----------
+function show(view) {
+  if (!VIEWS.includes(view) || (view === 'desk' && !amKeeper())) view = 'home';
+  S.view = view;
+  for (const v of document.querySelectorAll('[data-view]')) v.hidden = v.dataset.view !== view;
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.getAttribute('href') === '#' + view) a.setAttribute('aria-current', 'page');
+    else a.removeAttribute('aria-current');
+  }
+  renderNav();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+function openForm(name) {
+  const f = $(name + '-form');
+  f.hidden = false;
+  $(name + '-open').hidden = true;
+  f.querySelector('input:not([type=file]), select, textarea')?.focus();
+}
+function closeForm(name) {
+  const f = $(name + '-form');
+  f.hidden = true;
+  f.reset();
+  f.querySelector('.status').textContent = '';
+  for (const p of f.querySelectorAll('.preview')) p.hidden = true;
+  $(name + '-open').hidden = !S.member;
+  renderAll();
+}
+for (const b of document.querySelectorAll('[data-close]')) b.addEventListener('click', () => closeForm(b.dataset.close));
+
+// Shared submit handling: disable the button, show progress, explain failures in plain words.
+function onSubmit(form, work) {
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const btn = form.querySelector('[type=submit]');
+    const status = form.querySelector('.status');
+    btn.disabled = true;
+    status.textContent = 'Saving…';
+    try {
+      await work();
+      status.textContent = '';
+    } catch (err) {
+      status.textContent = problem(err);
+      lostAccess(err);
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}
+
+// ---------- rendering ----------
+function renderAll() {
+  renderSite();
+  renderNav();
+  renderHome();
+  renderBoard();
+  renderFarms();
+  renderRegistry();
+  renderEvents();
+  renderJoin();
+  if (amKeeper()) renderDesk();
+}
+
+function renderSite() {
+  const s = site();
+  for (const n of document.querySelectorAll('[data-site="name"]')) n.textContent = s.name;
+  for (const n of document.querySelectorAll('[data-site="area"]')) n.textContent = s.area;
+  $('about-text').textContent = s.about;
+  $('draft-note').hidden = s.named;
+  document.title = s.name;
+  for (const n of document.querySelectorAll('[data-member-note]')) {
+    n.hidden = !S.db || S.member;
+    n.textContent = 'Only members can add to this page. See Join to become one.';
+  }
+  for (const n of document.querySelectorAll('.photo-field')) n.hidden = !S.assets;
+}
+
+function renderNav() {
+  const keep = amKeeper();
+  $('nav-desk').hidden = !keep;
+  const waiting = keep ? pending().length : 0;
+  $('keeper-banner').hidden = !waiting || S.view === 'desk';
+  $('keeper-banner-text').textContent = waiting === 1 ? '1 sheep is waiting for your approval.' : `${waiting} sheep are waiting for your approval.`;
+}
+
+function renderHome() {
+  const ready = S.db && ['listings', 'farms', 'registry', 'desk'].every((k) => S.loaded.has(k));
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  $('count-board').textContent = ready ? plural(allListings().filter((x) => !x.hidden).length, 'listing', 'listings') : '';
+  $('count-breeders').textContent = ready ? plural(allFarms().filter((f) => !f.hidden).length, 'member farm', 'member farms') : '';
+  $('count-registry').textContent = ready ? plural(S.reg.size, 'registered sheep', 'registered sheep') : '';
+  const next = upcoming().slice(0, 2);
+  $('home-next').hidden = !next.length;
+  $('home-next-list').replaceChildren(...next.map((e) => eventCard(e)));
+}
+
+function renderBoard() {
+  const box = $('listings');
+  if (!S.db) {
+    if (S.dbChecked) box.replaceChildren(emptyCard('Listings appear here', SIGN_IN));
+    return;
+  }
+  // Wait for the keeper's desk too, so anything the keeper hid never flashes up.
+  if (!S.loaded.has('listings') || !S.loaded.has('desk')) return;
+  if ($('post-form').hidden) $('post-open').hidden = !S.member;
+  const items = allListings().filter((x) => !x.hidden);
+  box.replaceChildren(...(items.length ? items.map(listingCard) : [emptyCard('No listings yet', S.member ? 'Have lambs for sale or a ram to share? Post the first listing.' : 'Check back soon for stock from member flocks.')]));
+}
+function listingCard(it) {
+  const [c, body] = card('article', it.photo, str(it.title, 80));
+  const top = el('div', 'top');
+  top.append(el('span', 'pill', KINDS[it.kind] || 'Listing'));
+  const when = fmtTime(num(it.posted));
+  if (when) top.append(el('span', 'meta', 'Posted ' + when));
+  body.append(top, el('h3', null, str(it.title, 80)));
+  const details = str(it.details, 600);
+  if (details) body.append(el('p', 'body', details));
+  const meta = [str(it.farm, 60), str(it.location, 60)].filter(Boolean).join(' · ');
+  if (meta) body.append(el('p', 'meta', meta));
+  if (str(it.contact)) body.append(contactLine(str(it.contact, 100)));
+  const actions = el('div', 'card-actions');
+  if (it.owner === S.uid) actions.append(confirmBtn('Remove', 'Yes, remove it', () => removeListing(it)));
+  else if (amKeeper()) actions.append(confirmBtn('Hide', 'Yes, hide it', () => hide(it.key)));
+  if (actions.childElementCount) body.append(actions);
+  return c;
+}
+async function removeListing(it) {
+  await save('listings/' + S.uid, () => ({ items: myListings().filter((x) => x.id !== it.id) }));
+  dropPhoto(it.photo);
+  toast('Listing removed.');
+}
+
+function renderFarms() {
+  const box = $('farms');
+  if (!S.db) {
+    if (S.dbChecked) box.replaceChildren(emptyCard('Member farms appear here', SIGN_IN));
+    return;
+  }
+  if (!S.loaded.has('farms') || !S.loaded.has('desk')) return;
+  if ($('farm-form').hidden) {
+    $('farm-open').hidden = !S.member;
+    $('farm-open').textContent = farmOf(S.uid) ? 'Edit Your Farm' : 'Add Your Farm';
+  }
+  const farms = allFarms().filter((f) => !f.hidden);
+  box.replaceChildren(...(farms.length ? farms.map(farmCard) : [emptyCard('No farms listed yet', S.member ? 'Add your farm so other keepers can find you.' : 'Member farms will be listed here.')]));
+}
+function farmCard(f) {
+  const [c, body] = card('article', f.photo, str(f.name, 80));
+  body.append(el('h3', null, str(f.name, 80)));
+  const meta = [str(f.person, 60), str(f.location, 60)].filter(Boolean).join(' · ');
+  if (meta) body.append(el('p', 'meta', meta));
+  const chips = el('div', 'chips');
+  for (const color of arr(f.colors)) if (COLORS.includes(color)) chips.append(el('span', 'chip', color));
+  for (const o of arr(f.offers)) if (OFFERS[o]) chips.append(el('span', 'chip', OFFERS[o]));
+  if (chips.childElementCount) body.append(chips);
+  const about = str(f.about, 800);
+  if (about) body.append(el('p', 'body', about));
+  if (str(f.contact)) body.append(contactLine(str(f.contact, 100)));
+  const count = [...S.reg.values()].filter((r) => r.owner === f.uid).length;
+  if (count) body.append(el('p', 'meta', count === 1 ? '1 registered sheep' : `${count} registered sheep`));
+  const actions = el('div', 'card-actions');
+  if (f.uid === S.uid) {
+    const b = el('button', 'link', 'Edit your farm');
+    b.type = 'button';
+    b.addEventListener('click', openFarmForm);
+    actions.append(b);
+  } else if (amKeeper()) actions.append(confirmBtn('Hide', 'Yes, hide it', () => hide(f.key)));
+  if (actions.childElementCount) body.append(actions);
+  return c;
+}
+function openFarmForm() {
+  const f = farmOf(S.uid);
+  if (f) {
+    $('farm-name').value = str(f.name, 80);
+    $('farm-person').value = str(f.person, 60);
+    $('farm-location').value = str(f.location, 60);
+    $('farm-about').value = str(f.about, 800);
+    $('farm-contact').value = str(f.contact, 100);
+    for (const box of document.querySelectorAll('[name=farm-color]')) box.checked = arr(f.colors).includes(box.value);
+    for (const box of document.querySelectorAll('[name=farm-offer]')) box.checked = arr(f.offers).includes(box.value);
+  }
+  $('farm-remove').hidden = !f;
+  openForm('farm');
+}
+
+function renderRegistry() {
+  const box = $('reg-list');
+  if (!S.db) {
+    if (S.dbChecked) box.replaceChildren(emptyCard('Registered sheep appear here', SIGN_IN));
+    return;
+  }
+  if (!S.loaded.has('registry')) return;
+  if ($('sheep-form').hidden) $('sheep-open').hidden = !S.member;
+  fillParents($('sh-sire'), 'ram');
+  fillParents($('sh-dam'), 'ewe');
+  renderMySheep();
+  const q = val('reg-search').toLowerCase();
+  const all = registered();
+  const shown = all.filter((r) => !q || [r.name, pad(r.no), String(r.no), farmName(r.owner)].some((t) => t.toLowerCase().includes(q)));
+  if (!all.length) return box.replaceChildren(emptyCard('No sheep registered yet', S.member ? 'Register your first sheep. The keeper approves it and gives it a number.' : 'Registered sheep will be listed here.'));
+  if (!shown.length) return box.replaceChildren(el('p', 'note', 'No registered sheep match that search.'));
+  box.replaceChildren(...shown.map(regRow));
+}
+function regRow(r) {
+  const b = el('button', 'reg-row');
+  b.type = 'button';
+  b.append(el('span', 'reg-no fig', 'No. ' + pad(r.no)), el('span', 'reg-name', r.name), el('span', 'reg-pct', fmtPct(r.pct)));
+  const facts = [r.sex === 'ram' ? 'Ram' : 'Ewe', str(r.color, 20), r.born ? 'born ' + fmtDay(r.born) : '', farmName(r.owner)].filter(Boolean).join(' · ');
+  b.append(el('span', 'reg-facts', facts));
+  b.addEventListener('click', () => openSheep(r.key));
+  return b;
+}
+function fillParents(sel, sex) {
+  const recs = registered().filter((r) => r.sex === sex).sort((a, b) => a.name.localeCompare(b.name));
+  const sig = recs.map((r) => r.key + r.name).join('|');
+  if (sel.dataset.sig === sig && sel.options.length) return;
+  const keep = sel.value;
+  sel.replaceChildren(new Option('Choose…', ''), ...recs.map((r) => new Option(`${r.name} (No. ${pad(r.no)})`, r.key)), new Option('Not in the registry', 'other'));
+  sel.value = [...sel.options].some((o) => o.value === keep) ? keep : '';
+  sel.dataset.sig = sig;
+}
+function renderMySheep() {
+  const dec = declinedKeys();
+  const mine = mySheep().filter((it) => it && ID_RE.test(it.id || '') && str(it.name));
+  $('my-sheep').hidden = !S.member || !mine.length;
+  $('my-sheep-list').replaceChildren(...mine.map((it) => {
+    const key = `${S.uid}~${it.id}`;
+    const rec = S.reg.get(key);
+    const row = el('div', 'top');
+    const name = el('span', null, str(it.name, 60));
+    const right = el('div', 'card-actions');
+    if (rec) right.append(el('span', 'pill fig', 'No. ' + pad(rec.no)));
+    else {
+      right.append(el('span', 'pill quiet', dec.has(key) ? 'Not accepted, ask the keeper' : 'Waiting for the keeper'));
+      right.append(confirmBtn('Remove', 'Yes, remove it', async () => {
+        await save('sheep/' + S.uid, () => ({ items: mySheep().filter((x) => x.id !== it.id) }));
+        dropPhoto(it.photo);
+        toast('Removed.');
+      }));
+    }
+    row.append(name, right);
+    return row;
+  }));
+}
+function updatePct() {
+  for (const w of ['sire', 'dam']) $(`sh-${w}-other`).hidden = $('sh-' + w).value !== 'other';
+  const parentPct = (w) => {
+    const v = $('sh-' + w).value;
+    if (!v) return null;
+    if (v === 'other') return $(`sh-${w}-pct`).value === '' ? null : Number($(`sh-${w}-pct`).value);
+    return num(S.reg.get(v)?.pct);
+  };
+  const s = parentPct('sire');
+  const d = parentPct('dam');
+  const auto = s != null && d != null ? (s + d) / 2 : null;
+  $('sh-pct-line').hidden = auto == null;
+  $('sh-pct-line').textContent = auto == null ? '' : `This sheep will be recorded as ${auto === 100 ? 'purebred (100% Ouessant)' : fmtPct(auto)}.`;
+  $('sh-pct-manual').hidden = auto != null;
+  $('sh-pct').required = auto == null;
+  return auto;
+}
+function parentValue(w) {
+  const v = $('sh-' + w).value;
+  if (v === 'other') {
+    const p = $(`sh-${w}-pct`).value;
+    return { name: val(`sh-${w}-name`), pct: p === '' ? null : Number(p) };
+  }
+  const rec = S.reg.get(v);
+  return rec ? { key: rec.key, name: rec.name, pct: rec.pct } : { name: '', pct: null };
+}
+
+function openSheep(key) {
+  const r = S.reg.get(key);
+  if (!r) return;
+  const parts = [];
+  const img = photo(r.photo, r.name);
+  if (img) parts.push(img);
+  const title = el('h2', null, r.name);
+  title.id = 'sd-title';
+  parts.push(el('span', 'reg-no fig', 'Registration No. ' + pad(r.no)), title);
+  const dl = el('dl');
+  const fact = (k, v) => { if (v) dl.append(el('dt', null, k), el('dd', null, v)); };
+  fact('Sex', r.sex === 'ram' ? 'Ram' : 'Ewe');
+  fact('Color', str(r.color, 20));
+  fact('Born', fmtDay(r.born));
+  fact('Ouessant', pctLong(r.pct));
+  fact('Breeder', farmName(r.owner) || 'A member');
+  fact('Registered', fmtTime(num(r.approved)));
+  parts.push(dl, el('h3', null, 'Pedigree'), pedigree(r));
+  if (amKeeper()) {
+    const fix = el('button', 'link', 'Correct this record');
+    fix.type = 'button';
+    fix.addEventListener('click', () => fix.replaceWith(correctionForm(r)));
+    parts.push(fix);
+  }
+  $('sd-body').replaceChildren(...parts);
+  const dlg = $('sheep-dialog');
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+// The keeper fixes a typo by writing a corrected copy into their own registry; the newest keeper's copy wins.
+function correctionForm(r) {
+  const f = el('form', 'sub');
+  const name = Object.assign(el('input'), { id: 'fix-name', value: r.name, required: true, maxLength: 60 });
+  const color = Object.assign(el('select'), { id: 'fix-color' });
+  for (const c of COLORS) color.append(new Option(c === 'Brown' ? 'Brown (moorit)' : c, c));
+  color.value = COLORS.includes(r.color) ? r.color : 'Other';
+  const born = Object.assign(el('input'), { id: 'fix-born', type: 'date', value: str(r.born, 10) });
+  const field = (text, input) => {
+    const l = el('label', null, text);
+    l.htmlFor = input.id;
+    l.append(input);
+    return l;
+  };
+  const save = Object.assign(el('button', 'btn solid', 'Save Correction'), { type: 'submit' });
+  const actions = el('div', 'form-actions');
+  actions.append(save);
+  const status = el('p', 'status');
+  status.setAttribute('role', 'status');
+  f.append(el('h4', null, 'Correct this record'), field('Name', name), field('Color', color), field('Born', born), actions, status);
+  f.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    save.disabled = true;
+    status.textContent = 'Saving…';
+    try {
+      const k = await ensureKeeper();
+      await setDoc(`keeper/${k}/registry/${r.key}`, { ...r, name: name.value.trim(), color: color.value, born: born.value, corrected: Date.now() });
+      toast('Record corrected.');
+      openSheep(r.key);
+    } catch (err) {
+      status.textContent = problem(err);
+      save.disabled = false;
+    }
+  });
+  return f;
+}
+function pedBox(role, info) {
+  const b = el(info.rec ? 'button' : 'div', 'ped-box');
+  b.append(el('small', null, role), el('span', null, info.label));
+  if (info.pct != null) b.append(el('small', null, fmtPct(info.pct)));
+  if (info.rec) {
+    b.type = 'button';
+    b.addEventListener('click', () => openSheep(info.rec.key));
+  }
+  return b;
+}
+function pedigree(r) {
+  const wrap = el('div', 'pedigree');
+  for (const [role, p] of [['Sire', r.sire], ['Dam', r.dam]]) {
+    const info = parentInfo(p);
+    const line = el('div', 'ped-line');
+    const grands = el('div', 'ped-grands');
+    grands.append(pedBox(role + "'s sire", parentInfo(info.rec?.sire)), pedBox(role + "'s dam", parentInfo(info.rec?.dam)));
+    line.append(pedBox(role, info), grands);
+    wrap.append(line);
+  }
+  return wrap;
+}
+
+function upcoming() {
+  const t = today();
+  return events().filter((e) => /^\d{4}-\d{2}-\d{2}$/.test(e.date || '') && e.date >= t).sort((a, b) => a.date.localeCompare(b.date));
+}
+function eventCard(e, removable) {
+  const c = el('article', 'stitched event');
+  const when = el('div', 'when');
+  if (fmtDay(e.date)) {
+    when.append(el('span', null, fmtDay(e.date, { month: 'short' })), el('b', 'fig', fmtDay(e.date, { day: 'numeric' })), el('span', 'fig', fmtDay(e.date, { year: 'numeric' })));
+  } else when.append(el('span', null, 'News'));
+  const body = el('div');
+  body.append(el('h3', null, str(e.title, 90)));
+  if (str(e.place)) body.append(el('p', 'meta', str(e.place, 80)));
+  if (str(e.details)) body.append(el('p', 'body', str(e.details, 1200)));
+  if (!fmtDay(e.date) && fmtTime(num(e.posted))) body.append(el('p', 'meta', 'Posted ' + fmtTime(num(e.posted))));
+  if (removable) body.append(confirmBtn('Remove', 'Yes, remove it', async () => {
+    await deskSave((d) => { d.events = d.events.filter((x) => x?.id !== e.id); });
+    toast('Removed from the Events page.');
+  }));
+  c.append(when, body);
+  return c;
+}
+function renderEvents() {
+  const box = $('events-list');
+  if (!S.db) {
+    if (S.dbChecked) box.replaceChildren(emptyCard('Events and news appear here', SIGN_IN));
+    return;
+  }
+  if (!S.loaded.has('desk')) return;
+  const up = upcoming();
+  const rest = events().filter((e) => !up.includes(e)).sort((a, b) => (num(b.posted) || 0) - (num(a.posted) || 0));
+  const parts = [];
+  if (up.length) parts.push(el('h3', null, 'Coming up'), ...up.map((e) => eventCard(e)));
+  if (rest.length) parts.push(el('h3', null, 'News and past events'), ...rest.map((e) => eventCard(e)));
+  box.replaceChildren(...(parts.length ? parts : [emptyCard('Nothing posted yet', 'The keeper posts shearing days, meetings and news here.')]));
+}
+
+function joinNote(name) {
+  return `Hello,\n\nI'd like to join the ${name}. My name is ___ and my farm is in ___. I keep ___ Ouessants (or I'm hoping to start a flock).\n\nThank you!`;
+}
+function renderJoin() {
+  const s = site();
+  $('member-welcome').hidden = !S.member;
+  if (!S.noteEdited) $('join-note').value = joinNote(s.name);
+  $('mail-link').hidden = !s.email;
+  const box = $('join-email');
+  if (s.email) {
+    const addr = el('b', 'email', s.email);
+    const copy = el('button', 'link', 'Copy the address');
+    copy.type = 'button';
+    copy.addEventListener('click', () => copyText(s.email, addr));
+    const line = el('div', 'form-actions');
+    line.append(addr, copy);
+    box.replaceChildren(line);
+  } else if (S.dbChecked) {
+    box.replaceChildren(el('p', 'meta', S.db ? "The society's email address isn't posted yet. Check back soon." : "Open this page signed in to Claude to see the society's email address."));
+  }
+}
+$('join-note').addEventListener('input', () => { S.noteEdited = true; });
+$('copy-note').addEventListener('click', () => copyText($('join-note').value, $('join-note')));
+$('mail-link').addEventListener('click', () => {
+  const s = site();
+  $('mail-link').href = `mailto:${s.email.replace(/[^\w.@+-]/g, '')}?subject=${encodeURIComponent('Joining the ' + s.name)}&body=${encodeURIComponent($('join-note').value)}`;
+});
+
+function renderDesk() {
+  const isKeeper = S.uid === keeperUid();
+  const kName = farmName(keeperUid());
+  $('desk-who').textContent = isKeeper || !keeperUid()
+    ? "You're the keeper. Everything the society's keeper looks after is here."
+    : `You own this page. ${kName || 'Another member'} is the keeper, and you can help out here too.`;
+  const s = site();
+  const todo = [];
+  if (!s.email) todo.push('Add the society\'s email address under Society details, so newcomers can write in.');
+  if (!s.named) todo.push('Give the society its real name under Society details. Until then the site uses a working name.');
+  $('desk-todo').hidden = !todo.length;
+  $('desk-todo-list').replaceChildren(...todo.map((t) => el('li', null, t)));
+
+  const waiting = pending();
+  $('pending-count').hidden = !waiting.length;
+  $('pending-count').textContent = waiting.length;
+  $('pending-list').replaceChildren(...(waiting.length ? waiting.map(pendingCard) : [el('p', 'meta', 'Nothing waiting. New registrations show up here.')]));
+
+  const evs = events().slice().sort((a, b) => (num(b.posted) || 0) - (num(a.posted) || 0));
+  $('ev-posted').replaceChildren(...(evs.length ? evs.map((e) => eventCard(e, true)) : [el('p', 'meta', 'Nothing posted yet.')]));
+
+  const form = $('site-form');
+  if (!form.dataset.dirty) {
+    $('site-name').value = s.name;
+    $('site-area').value = s.area;
+    $('site-email').value = s.email;
+    $('site-about').value = s.about;
+  }
+
+  const rows = [];
+  for (const key of hiddenKeys()) {
+    const [kind, uid, id] = key.split(':');
+    let label = '';
+    if (kind === 'listing') label = str(arr(docData(S.listings, uid)?.items).find((x) => x?.id === id)?.title, 80);
+    if (kind === 'farm') label = farmName(uid);
+    if (!label) continue;
+    const row = el('div', 'top');
+    row.append(el('span', null, (kind === 'farm' ? 'Farm: ' : 'Listing: ') + label));
+    const back = el('button', 'link', 'Show it again');
+    back.type = 'button';
+    back.addEventListener('click', () => unhide(key).catch((e) => toast(problem(e))));
+    row.append(back);
+    rows.push(row);
+  }
+  $('hidden-list').replaceChildren(...(rows.length ? rows : [el('p', 'meta', 'Nothing hidden.')]));
+  $('backup').hidden = !S.downloads;
+
+  $('handoff').hidden = !S.isOwner;
+  if (S.isOwner) {
+    $('handoff-current').textContent = isKeeper || !keeperUid() ? "Right now you're the keeper." : `Right now the keeper is ${kName || 'a member without a farm profile'}.`;
+    const pick = $('handoff-pick');
+    const opts = allFarms().filter((f) => f.uid !== keeperUid()).map((f) => new Option(`${str(f.name, 80)}${str(f.person) ? ' (' + str(f.person, 60) + ')' : ''}`, f.uid));
+    if (keeperUid() && !isKeeper) opts.unshift(new Option('Me, the page owner', S.uid));
+    const keep = pick.value;
+    pick.replaceChildren(new Option('Choose…', ''), ...opts);
+    pick.value = [...pick.options].some((o) => o.value === keep) ? keep : '';
+  }
+}
+function pendingCard(p) {
+  const [c, body] = card('article', p.photo, str(p.name, 60));
+  body.append(el('h3', null, str(p.name, 60)));
+  body.append(el('p', 'meta', [p.sex === 'ram' ? 'Ram' : 'Ewe', str(p.color, 20), p.born ? 'born ' + fmtDay(p.born) : ''].filter(Boolean).join(' · ')));
+  body.append(el('p', 'body', `Sire: ${parentText(p.sire)}\nDam: ${parentText(p.dam)}\nOuessant: ${pctLong(p.pct)}`));
+  body.append(el('p', 'meta', `Sent by ${farmName(p.owner) || 'a member without a farm profile'}${fmtTime(num(p.submitted)) ? ' on ' + fmtTime(num(p.submitted)) : ''}`));
+  const actions = el('div', 'card-actions');
+  actions.append(
+    confirmBtn('Approve', `Yes, approve as No. ${pad(nextNo())}`, () => approve(p), 'btn solid'),
+    confirmBtn('Turn down', 'Yes, turn it down', async () => {
+      await deskSave((d) => { if (!d.declined.includes(p.key)) d.declined.push(p.key); });
+      toast(`${str(p.name, 60)} was turned down. Let the member know why.`);
+    }),
+  );
+  body.append(actions);
+  return c;
+}
+async function approve(p) {
+  const k = await ensureKeeper();
+  const no = nextNo();
+  const clean = (x) => {
+    const info = x && typeof x === 'object' ? x : {};
+    const out = { name: str(info.name, 60), pct: num(info.pct) };
+    if (typeof info.key === 'string' && S.reg.has(info.key)) out.key = info.key;
+    return out;
+  };
+  const rec = {
+    key: p.key, owner: p.owner, no, approved: Date.now(),
+    name: str(p.name, 60), sex: p.sex === 'ram' ? 'ram' : 'ewe', color: str(p.color, 20), born: str(p.born, 10),
+    sire: clean(p.sire), dam: clean(p.dam), pct: Math.min(100, Math.max(0, num(p.pct) ?? 0)),
+  };
+  if (okAsset(p.photo)) rec.photo = p.photo;
+  await setDoc(`keeper/${k}/registry/${p.key}`, rec);
+  toast(`${rec.name} is registered as No. ${pad(no)}.`);
+}
+async function hide(key) {
+  await deskSave((d) => { if (!d.hidden.includes(key)) d.hidden.push(key); });
+  toast("Hidden. You can bring it back from the Keeper's Desk.");
+}
+async function unhide(key) {
+  await deskSave((d) => { d.hidden = d.hidden.filter((k) => k !== key); });
+  toast("It's back on the site.");
+}
+
+// ---------- forms ----------
+$('post-open').addEventListener('click', () => {
+  const f = farmOf(S.uid);
+  if (f) {
+    if (!val('post-farm')) $('post-farm').value = str(f.name, 60);
+    if (!val('post-location')) $('post-location').value = str(f.location, 60);
+    if (!val('post-contact')) $('post-contact').value = str(f.contact, 100);
+  }
+  openForm('post');
+});
+onSubmit($('post-form'), async () => {
+  const photoId = await uploadFrom($('post-photo'));
+  const item = { id: newId(), kind: $('post-kind').value, title: val('post-title'), details: val('post-details'), location: val('post-location'), farm: val('post-farm'), contact: val('post-contact'), posted: Date.now() };
+  if (photoId) item.photo = photoId;
+  try {
+    await save('listings/' + S.uid, () => ({ items: [...myListings(), item] }));
+  } catch (e) {
+    dropPhoto(photoId);
+    throw e;
+  }
+  closeForm('post');
+  toast('Your listing is on the board.');
+});
+wirePreview('post');
+
+$('farm-open').addEventListener('click', openFarmForm);
+onSubmit($('farm-form'), async () => {
+  const prev = farmOf(S.uid);
+  const newPhoto = await uploadFrom($('farm-photo'));
+  const body = {
+    name: val('farm-name'), person: val('farm-person'), location: val('farm-location'),
+    colors: [...document.querySelectorAll('[name=farm-color]:checked')].map((b) => b.value),
+    offers: [...document.querySelectorAll('[name=farm-offer]:checked')].map((b) => b.value),
+    about: val('farm-about'), contact: val('farm-contact'), updated: Date.now(),
+  };
+  const photoId = newPhoto || (okAsset(prev?.photo) ? prev.photo : null);
+  if (photoId) body.photo = photoId;
+  try {
+    await save('farms/' + S.uid, () => body);
+  } catch (e) {
+    dropPhoto(newPhoto);
+    throw e;
+  }
+  if (newPhoto && prev?.photo !== newPhoto) dropPhoto(prev?.photo);
+  closeForm('farm');
+  toast('Your farm is on the Breeders page.');
+});
+wirePreview('farm');
+$('farm-remove').addEventListener('click', async (e) => {
+  const b = e.currentTarget;
+  if (!b.dataset.armed) {
+    b.dataset.armed = '1';
+    b.textContent = 'Yes, take my farm off the list';
+    return;
+  }
+  b.disabled = true;
+  try {
+    const prev = farmOf(S.uid);
+    await S.db.doc('farms/' + S.uid).delete();
+    dropPhoto(prev?.photo);
+    closeForm('farm');
+    toast('Your farm is off the list.');
+  } catch (err) {
+    toast(problem(err));
+  } finally {
+    b.disabled = false;
+    delete b.dataset.armed;
+    b.textContent = 'Take my farm off the list';
+  }
+});
+
+$('sheep-open').addEventListener('click', () => {
+  updatePct();
+  openForm('sheep');
+});
+for (const id of ['sh-sire', 'sh-dam', 'sh-sire-pct', 'sh-dam-pct']) $(id).addEventListener('change', updatePct);
+onSubmit($('sheep-form'), async () => {
+  const auto = updatePct();
+  const photoId = await uploadFrom($('sh-photo'));
+  const item = {
+    id: newId(), name: val('sh-name'), sex: document.querySelector('[name=sh-sex]:checked')?.value === 'ram' ? 'ram' : 'ewe',
+    color: $('sh-color').value, born: $('sh-born').value, sire: parentValue('sire'), dam: parentValue('dam'),
+    pct: auto != null ? auto : Number($('sh-pct').value), submitted: Date.now(),
+  };
+  if (photoId) item.photo = photoId;
+  try {
+    await save('sheep/' + S.uid, () => ({ items: [...mySheep(), item] }));
+  } catch (e) {
+    dropPhoto(photoId);
+    throw e;
+  }
+  closeForm('sheep');
+  toast("Sent to the keeper. It gets its number once it's approved.");
+});
+wirePreview('sh');
+$('reg-search').addEventListener('input', renderRegistry);
+
+onSubmit($('event-form'), async () => {
+  const item = { id: newId(), title: val('ev-title'), date: $('ev-date').value, place: val('ev-place'), details: val('ev-details'), posted: Date.now() };
+  await deskSave((d) => {
+    d.events = [...d.events, item].sort((a, b) => (num(b?.posted) || 0) - (num(a?.posted) || 0)).slice(0, 150);
+  });
+  $('event-form').reset();
+  toast('Posted on the Events page.');
+});
+$('site-form').addEventListener('input', () => { $('site-form').dataset.dirty = '1'; });
+onSubmit($('site-form'), async () => {
+  const next = { name: val('site-name'), area: val('site-area'), email: val('site-email'), about: val('site-about') };
+  await deskSave((d) => { d.site = next; });
+  delete $('site-form').dataset.dirty;
+  toast('Saved. The new details are on the site now.');
+});
+$('handoff-go').addEventListener('click', async (e) => {
+  const b = e.currentTarget;
+  const pick = $('handoff-pick');
+  const to = pick.value;
+  if (!to) {
+    toast('Choose who should be the new keeper first.');
+    return;
+  }
+  const label = pick.selectedOptions[0].textContent;
+  if (!b.dataset.armed) {
+    b.dataset.armed = '1';
+    b.textContent = `Yes, hand the keys to ${label}`;
+    return;
+  }
+  b.disabled = true;
+  try {
+    const cur = keeperUid() || S.uid;
+    if (to !== cur) await setDoc('keeper/' + to, deskBody());
+    const past = [cur, ...pastKeepers()].filter((u, i, a) => u && u !== to && a.indexOf(u) === i);
+    await setDoc('settings/keeper', { uid: to, past });
+    toast(to === S.uid ? "You're the keeper again." : `Done. ${label} is the keeper now.`);
+  } catch (err) {
+    toast(problem(err));
+  } finally {
+    b.disabled = false;
+    delete b.dataset.armed;
+    b.textContent = 'Hand Over the Keys';
+  }
+});
+$('handoff-pick').addEventListener('change', () => {
+  delete $('handoff-go').dataset.armed;
+  $('handoff-go').textContent = 'Hand Over the Keys';
+});
+$('sheep-dialog').addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+// Spreadsheet copies of the records, for the keeper's own safekeeping.
+function toCsv(rows) {
+  const cell = (v) => {
+    let s = String(v ?? '');
+    if (/^[=+\-@]/.test(s)) s = "'" + s; // keep spreadsheets from treating member text as formulas
+    return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  };
+  return '﻿' + rows.map((r) => r.map(cell).join(',')).join('\r\n') + '\r\n';
+}
+async function offerCsv(what, rows) {
+  const name = site().name.replace(/[\\/:*?"<>|]+/g, '').trim() || 'Society';
+  try {
+    await S.downloads.save({ filename: `${name} ${what} ${today()}.csv`, data: toCsv(rows) });
+    toast('Saved.');
+  } catch (e) {
+    if (e?.code !== 'declined') toast("Couldn't save the file here. Try again in a moment.");
+  }
+}
+$('dl-registry').addEventListener('click', () => offerCsv('registry', [
+  ['Number', 'Name', 'Sex', 'Color', 'Born', 'Ouessant %', 'Sire', 'Sire number', 'Dam', 'Dam number', 'Breeder', 'Registered'],
+  ...registered().map((r) => {
+    const s = parentInfo(r.sire);
+    const d = parentInfo(r.dam);
+    return [pad(r.no), r.name, r.sex === 'ram' ? 'Ram' : 'Ewe', str(r.color, 20), str(r.born, 10), r.pct,
+      s.rec ? s.rec.name : s.label, s.rec ? pad(s.rec.no) : '', d.rec ? d.rec.name : d.label, d.rec ? pad(d.rec.no) : '',
+      farmName(r.owner), fmtTime(num(r.approved))];
+  }),
+]));
+$('dl-farms').addEventListener('click', () => offerCsv('member farms', [
+  ['Farm', 'Name', 'Where', 'Colors', 'Offers', 'Contact', 'About'],
+  ...allFarms().map((f) => [str(f.name, 80), str(f.person, 60), str(f.location, 60),
+    arr(f.colors).filter((c) => COLORS.includes(c)).join(', '), arr(f.offers).map((o) => OFFERS[o]).filter(Boolean).join(', '),
+    str(f.contact, 100), str(f.about, 800)]),
+]));
+// Remember whether this keeper folded away the how-to.
+try { if (localStorage.getItem('desk-help') === 'closed') $('desk-help').open = false; } catch {}
+$('desk-help').addEventListener('toggle', () => {
+  try { localStorage.setItem('desk-help', $('desk-help').open ? 'open' : 'closed'); } catch {}
+});
+
+// ---------- live data ----------
+function loadProblem(e) {
+  console.warn('db', e?.code);
+  toast("Part of the site couldn't load. Refresh the page to try again.");
+}
+function syncSubs() {
+  const d = deskUid();
+  if (S.deskKey !== d) {
+    S.deskUnsub?.();
+    S.deskKey = d;
+    S.deskUnsub = null;
+    if (!d) S.loaded.add('desk');
+    else {
+      S.deskUnsub = S.db.doc('keeper/' + d).onSnapshot((snap) => {
+        S.desk = snap.exists ? snap.data() : null;
+        S.loaded.add('desk');
+        try { localStorage.setItem('ouessant-site', JSON.stringify(S.desk?.site || {})); } catch {}
+        renderAll();
+      }, loadProblem);
+    }
+  }
+  const want = [keeperUid(), ...pastKeepers()].filter(Boolean);
+  for (const k of want) {
+    if (S.regDocs.has(k)) continue;
+    S.regDocs.set(k, null);
+    S.db.collection(`keeper/${k}/registry`).onSnapshot((snap) => {
+      S.regDocs.set(k, snap.docs);
+      rebuildRegistry();
+      if ([...S.regDocs.values()].every(Boolean)) S.loaded.add('registry');
+      renderAll();
+    }, loadProblem);
+  }
+  if (!want.length) S.loaded.add('registry');
+}
+
+(async () => {
+  const use = (name) => window.claude?.use(name) ?? Promise.resolve(null);
+  S.db = (await use('db')) ?? null;
+  S.dbChecked = true;
+  if (!S.db) {
+    renderAll();
+    return;
+  }
+  const user = await use('user');
+  S.uid = (await user?.id()) ?? null;
+  S.isOwner = (await user?.isOwner()) ?? false;
+  const can = await user?.can('data.write');
+  const canEdit = (await user?.canEdit()) ?? false;
+  // Outside the owner's organization only Editors can save anything, and the platform
+  // reports their write access as unknown, so Editor rights stand in for it.
+  S.member = !!S.uid && can !== false && (can === true || canEdit);
+  S.assets = S.member ? (await use('assets')) ?? null : null;
+  S.downloads = (await use('downloads')) ?? null;
+
+  const watch = (name, setter) => S.db.collection(name).onSnapshot((snap) => {
+    setter(snap.docs);
+    S.loaded.add(name);
+    renderAll();
+  }, loadProblem);
+  watch('listings', (d) => { S.listings = d; });
+  watch('farms', (d) => { S.farms = d; });
+  watch('sheep', (d) => { S.sheep = d; });
+  S.db.doc('settings/keeper').onSnapshot((snap) => {
+    S.keeper = snap.exists ? snap.data() : null;
+    S.loaded.add('settings');
+    syncSubs();
+    rebuildRegistry();
+    renderAll();
+    if (location.hash === '#desk' && S.view !== 'desk') show('desk');
+  }, loadProblem);
+  renderAll();
+})();
+
+show(location.hash.slice(1) || 'home');
+renderAll();
+</script>
+</body>
+</html>
